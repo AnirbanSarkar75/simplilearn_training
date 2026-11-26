@@ -1,0 +1,10 @@
+{"event": "order_received", "order_id": 1001, "request_id": "REQ-101", "level": "info", "timestamp": "2026-11-26T09:55:43.613737Z"}
+{"event": "stock_checked", "order_id": 1001, "request_id": "REQ-101", "level": "info", "timestamp": "2026-11-26T09:55:43.613845Z"}
+{"event": "payment_completed", "order_id": 1001, "request_id": "REQ-101", "level": "info", "timestamp": "2026-11-26T09:55:43.613912Z"}
+{"event": "order_saved", "order_id": 1001, "request_id": "REQ-101", "level": "info", "timestamp": "2026-11-26T09:55:43.613966Z"}
+{"event": "order_completed", "order_id": 1001, "request_id": "REQ-101", "level": "info", "timestamp": "2026-11-26T09:55:43.614014Z"}
+{"event": "order_received", "order_id": 1002, "request_id": "REQ-102", "level": "info", "timestamp": "2026-11-26T09:55:43.614085Z"}
+{"event": "stock_checked", "order_id": 1002, "request_id": "REQ-102", "level": "info", "timestamp": "2026-11-26T09:55:43.614137Z"}
+{"event": "payment_completed", "order_id": 1002, "request_id": "REQ-102", "level": "info", "timestamp": "2026-11-26T09:55:43.614210Z"}
+{"event": "order_saved", "order_id": 1002, "request_id": "REQ-102", "level": "info", "timestamp": "2026-11-26T09:55:43.614260Z"}
+{"event": "order_completed", "order_id": 1002, "request_id": "REQ-102", "level": "info", "timestamp": "2026-11-26T09:55:43.614311Z"}

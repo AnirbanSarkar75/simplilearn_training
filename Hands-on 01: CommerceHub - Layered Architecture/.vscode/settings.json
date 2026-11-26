@@ -1,0 +1,4 @@
+{
+    "python.defaultInterpreterPath": "~/.venvs/commercehub/bin/python",
+    "python.terminal.activateEnvironment": true
+}
