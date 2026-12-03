@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="300" height="160">
+  <!-- sleigh runner -->
+  <path d="M30 128 Q150 152 272 124" fill="none" stroke="#5a3a1a" stroke-width="8" stroke-linecap="round"/>
+  <!-- sleigh body -->
+  <path d="M52 84 L236 84 Q252 112 222 120 L66 120 Q42 106 52 84 Z" fill="#8b1a1a"/>
+  <path d="M60 96 L228 96" stroke="#ffd34d" stroke-width="4"/>
+  <!-- gift sack -->
+  <ellipse cx="70" cy="70" rx="22" ry="18" fill="#e8e8e8"/>
+  <!-- body -->
+  <ellipse cx="140" cy="82" rx="46" ry="34" fill="#c8102e"/>
+  <rect x="96" y="86" width="88" height="10" fill="#1a1a1a"/>
+  <rect x="136" y="84" width="14" height="14" rx="2" fill="#ffd34d"/>
+  <!-- arm -->
+  <ellipse cx="172" cy="92" rx="16" ry="9" fill="#c8102e" transform="rotate(20 172 92)"/>
+  <!-- head -->
+  <circle cx="186" cy="50" r="20" fill="#f8d7b5"/>
+  <!-- hat -->
+  <path d="M168 40 Q180 -6 232 22 L222 30 Q196 12 174 44 Z" fill="#c8102e"/>
+  <circle cx="232" cy="22" r="8" fill="#ffffff"/>
+  <rect x="164" y="36" width="46" height="10" rx="5" fill="#ffffff"/>
+  <!-- beard -->
+  <ellipse cx="190" cy="66" rx="20" ry="14" fill="#ffffff"/>
+  <!-- face -->
+  <circle cx="196" cy="48" r="2.5" fill="#222"/>
+  <circle cx="176" cy="50" r="2" fill="#e88"/>
+  <path d="M184 60 Q190 64 196 60" fill="none" stroke="#c8102e" stroke-width="0" />
+  <!-- boots -->
+  <ellipse cx="112" cy="116" rx="14" ry="8" fill="#1a1a1a"/>
+  <ellipse cx="150" cy="116" rx="14" ry="8" fill="#1a1a1a"/>
+</svg>

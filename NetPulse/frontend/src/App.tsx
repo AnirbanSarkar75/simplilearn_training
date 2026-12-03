@@ -6,6 +6,8 @@ import { DeviceForm } from "./DeviceForm";
 import { DeviceTable } from "./DeviceTable";
 import { SummaryCards } from "./SummaryCards";
 import type { Device, DeviceCreate, DeviceSummary, FilterState } from "./types";
+import { Snowfall } from "falling-snow/react";
+import { Santa, SantaCap } from "./Santa";
 
 const NO_FILTERS: FilterState = { search: "", status: "", deviceType: "" };
 const SEARCH_DEBOUNCE_MS = 300;
@@ -104,8 +106,12 @@ export default function App() {
 
   return (
     <main className="app">
+      <Snowfall fullScreen />
+      <Santa />
       <header className="app-header">
-        <h1>NetPulse</h1>
+        <h1>
+          <SantaCap /> NetPulse
+        </h1>
         <button
           type="button"
           className="primary"

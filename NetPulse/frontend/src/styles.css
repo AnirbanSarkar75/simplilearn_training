@@ -1,8 +1,24 @@
 :root {
+  --bg: #000000;
+  --surface: #111111;
+  --border: #333333;
+  --text: #f5f7f2;
+  --muted: #b9b9b9;
+  --primary: #c8102e;
+  --input-border: #555555;
+  --focus: #ffd34d;
+  --success-text: #9ff0b5;
+  --success-bg: #0a0a0a;
+  --success-border: #333333;
+  --danger-text: #ffb3b3;
+  --danger-bg: #4a1414;
+  --glow-red: 0 0 6px rgba(200, 16, 46, 0.8), 0 0 16px rgba(200, 16, 46, 0.45);
+  --glow-gold: 0 0 6px rgba(255, 211, 77, 0.8), 0 0 16px rgba(255, 211, 77, 0.4);
+  color-scheme: dark;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
-  color: #1f2933;
-  background: #f4f6f8;
+  color: var(--text);
+  background: var(--bg);
 }
 
 * {
@@ -11,6 +27,8 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #2a2a2a 0%, #000000 60%, #000000 100%);
 }
 
 .app {
@@ -42,8 +60,9 @@ body {
 
 .card,
 .panel {
-  background: #fff;
-  border: 1px solid #d9e0e7;
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  box-shadow: var(--glow-red);
   border-radius: 8px;
   padding: 1rem 1.25rem;
 }
@@ -52,7 +71,7 @@ body {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #52606d;
+  color: var(--muted);
 }
 
 .card-value {
@@ -62,11 +81,11 @@ body {
 }
 
 .card-online .card-value {
-  color: #1e7b45;
+  color: var(--success-text);
 }
 
 .card-offline .card-value {
-  color: #b42318;
+  color: var(--danger-text);
 }
 
 .panel {
@@ -88,14 +107,15 @@ body {
 }
 
 .primary {
-  background: #1f5fbf;
+  background: var(--primary);
   color: #fff;
 }
 
 .secondary {
-  background: #fff;
-  color: #1f2933;
-  border-color: #9aa5b1;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--primary);
+  box-shadow: var(--glow-red);
 }
 
 button:disabled {
@@ -106,7 +126,7 @@ button:disabled {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #9ec5fe;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -130,18 +150,21 @@ select:focus-visible {
 .field select {
   font: inherit;
   padding: 0.5rem 0.6rem;
-  border: 1px solid #9aa5b1;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--primary);
+  box-shadow: var(--glow-red);
   border-radius: 6px;
   width: 100%;
 }
 
 .field input[aria-invalid="true"] {
-  border-color: #b42318;
+  border-color: var(--danger-text);
 }
 
 .field-error,
 .error {
-  color: #b42318;
+  color: var(--danger-text);
   margin: 0;
 }
 
@@ -158,8 +181,9 @@ select:focus-visible {
 }
 
 .notice {
-  background: #e7f6ec;
-  border: 1px solid #9ad3ad;
+  background: var(--success-bg);
+  border: 1px solid var(--focus);
+  box-shadow: var(--glow-gold);
   border-radius: 6px;
   padding: 0.6rem 0.9rem;
   margin: 0 0 1.25rem;
@@ -178,13 +202,13 @@ th,
 td {
   text-align: left;
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid #e4e7eb;
+  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
 th {
   font-size: 0.85rem;
-  color: #52606d;
+  color: var(--muted);
 }
 
 .status {
@@ -197,13 +221,13 @@ th {
 }
 
 .status-online {
-  background: #e7f6ec;
-  color: #1e7b45;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .status-offline {
-  background: #fde8e6;
-  color: #b42318;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .filter-bar {
@@ -225,6 +249,114 @@ th {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.app-header h1 {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 0 6px #c8102e, 0 0 12px #c8102e;
+}
+
+.santa-cap {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.santa-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.santa-sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  animation: santa-roam 18s linear infinite;
+}
+
+.santa-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+.santa-gift {
+  position: absolute;
+  left: 62%;
+  top: 62%;
+  width: 28px;
+  height: 28px;
+  background: url("/gift.png") center / contain no-repeat;
+  opacity: 0;
+  animation: gift-drop 2.4s ease-in infinite;
+}
+
+.santa-gift-2 {
+  left: 50%;
+  animation-delay: 0.8s;
+}
+
+.santa-gift-3 {
+  left: 72%;
+  animation-delay: 1.6s;
+}
+
+@keyframes gift-drop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-20px, 160px) rotate(45deg);
+  }
+}
+
+@keyframes santa-roam {
+  0% {
+    transform: translate(-30vw, 15vh);
+  }
+  20% {
+    transform: translate(20vw, 70vh);
+  }
+  40% {
+    transform: translate(60vw, 10vh);
+  }
+  60% {
+    transform: translate(85vw, 60vh);
+  }
+  80% {
+    transform: translate(30vw, 85vh);
+  }
+  100% {
+    transform: translate(130vw, 30vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-sleigh {
+    animation: none;
+    transform: translate(70vw, 20vh);
+  }
+
+  .santa-gift {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
